@@ -1,0 +1,7 @@
+name = "tikdl"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# Optional: restrict which site may use your Worker
+# [vars]
+# ALLOWED_ORIGIN = "https://YOUR-USERNAME.github.io"
