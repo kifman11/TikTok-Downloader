@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TikDL – TikTok Downloader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0f">
+<meta name="description" content="Download TikTok videos and photo slideshows without watermark.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+  :root{
+    --bg:#0b0b0f; --card:#16161d; --line:#262633; --text:#f4f4f8; --muted:#9a9ab0;
+    --accent:#25f4ee; --accent2:#fe2c55;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  body{min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px calc(env(safe-area-inset-bottom,0px) + 24px)}
+  .wrap{max-width:560px;margin:0 auto}
+  h1{font-size:26px;margin:4px 0 2px;letter-spacing:-.5px}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .row{display:flex;gap:8px}
+  input[type=url]{flex:1;min-width:0;background:#0f0f15;border:1px solid var(--line);color:var(--text);
+    border-radius:12px;padding:14px;font-size:16px;outline:none}
+  input[type=url]:focus{border-color:var(--accent)}
+  button{font:inherit;border:0;border-radius:12px;padding:13px 16px;font-weight:600;cursor:pointer;color:#fff;background:#262633}
+  button:active{transform:scale(.97)}
+  button.primary{background:linear-gradient(90deg,var(--accent2),#ff5c7c);width:100%;margin-top:10px;font-size:16px;padding:15px}
+  button.ghost{background:#262633}
+  button:disabled{opacity:.5}
+  .msg{margin-top:12px;font-size:14px;color:var(--muted);min-height:20px}
+  .msg.err{color:#ff7b8f}
+  .result{margin-top:16px;display:none}
+  .meta{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  .meta img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#222}
+  .meta b{display:block}
+  .meta small{color:var(--muted)}
+  .title{font-size:14px;color:var(--muted);margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  video{width:100%;max-height:60vh;border-radius:12px;background:#000;display:block}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .actions button{width:100%}
+  .actions .full{grid-column:1/-1}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+  .grid a{position:relative;display:block;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:#000}
+  .grid img{width:100%;height:100%;object-fit:cover;display:block}
+  .grid span{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.65);font-size:12px;padding:2px 7px;border-radius:99px}
+  .tip{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.5}
+  .tip b{color:var(--text)}
+  .install{display:none;margin-top:14px}
+  .legal{margin-top:22px;font-size:12px;color:#6d6d82;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tik<span>DL</span></h1>
+  <p class="sub">Save TikTok videos &amp; photo posts without the watermark.</p>
+
+  <div class="card">
+    <div class="row">
+      <input id="url" type="url" inputmode="url" placeholder="Paste TikTok link…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button id="paste" class="ghost" title="Paste from clipboard">Paste</button>
+    </div>
+    <button id="go" class="primary">Get download</button>
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <div id="result" class="card result"></div>
+
+  <button id="install" class="ghost install">📲 Add to Home screen</button>
+
+  <div class="tip">
+    <b>Tip:</b> once installed, open TikTok → <b>Share</b> → pick <b>TikDL</b> and the link is filled in automatically.
+  </div>
+  <div class="legal">
+    For personal use. Only download content you created or have permission to save, and respect the creator's rights.
+    Not affiliated with TikTok.
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
